@@ -402,6 +402,105 @@ WHERE condición</code></pre>
 
         <section id="tema4" style="background: var(--blanco); padding: 2rem; border-radius: 8px; margin-bottom: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
             <h3 style="color: var(--guinda);">2.4 Transacciones, procedimientos almacenados, disparadores, funciones y cursores</h3>
+            <p class="subtema-texto">Comenzaremos con los procedimientos almacenados (Stored Procedures). Antes de continuar, debemos comprender que son los procedimientos almacenados. Se dará inicio con una analogía, posteriormente, se implementarán de forma segura sobre un caso.</p>
+            <p class="subtema-texto">Se utilizará una receta para representar los procedimientos almacenados, si tu preparas un platillo todos los días, no buscas los ingredientes y pasos desde cero, esto es porque han sido guardados con un nombre en un recetario, por ejemplo, “Spaguetti Rojo”. En SQL Server, esa receta guardada es lo que se conoce como un procedimiento almacenado. En programación es lo que identificamos como una función que recibe parámetros, se ejecuta y devuelve un resultado, pero a diferencia, los procedimientos, se encuentran almacenados en el motor de base de datos.</p>
+            <p class="subtema-texto">Los procedimientos almacenados pueden recibir y devolver información; para ello se emplean parámetros, de entrada y salida, respectivamente.</p>
+            <p class="subtema-texto">Los parámetros de entrada posibilitan pasar información a un procedimiento.</p>
+            <p class="subtema-texto">Para que un procedimiento almacenado admita parámetros de entrada se deben declarar variables como parámetros al crearlo. La sintaxis es:</p>
+            <pre class="codigo-sql"><code>CREATE PROCEDURE Nombre_Procedimiento
+  @Nombre_Parametro Tipo_Dato
+  AS
+SENTENCIAS (INSERT, UPDATE, DELETE, SELECT)</code></pre>
+            <p class="subtema-texto">Los parámetros de entrada se declaran con el prefijo @ seguido del nombre y el tipo de dato justo después del nombre del procedimiento. Estos permiten enviar valores dinámicos al procedimiento al momento de ejecutarlo.</p>
+
+            <h4 style="color: var(--guinda); margin-top: 1.8rem;">A). Parámetro de entrada simple (obligatorio)</h4>
+            <p class="subtema-texto">Se utiliza cuando necesitas pasar un único valor obligatorio para filtrar (eliminar (DELETE) o actualizar (UPDATE)) o buscar datos, por ejemplo:</p>
+            <pre class="codigo-sql"><code>CREATE PROCEDURE CP_RBV_Mostrar_Empleado
+@Id_Empleado_PK Int
+AS
+SELECT Nombre, Apellido, Puesto FROM Empleados WHERE Id_Empleado_PK= @Id_EmpleadoPK</code></pre>
+            <p class="subtema-texto">A continuación, se indica como se ejecuta el procedimiento</p>
+            <pre class="codigo-sql"><code>EXEC CP_RBV_Mostrar_Empleado 105;</code></pre>
+
+            <h4 style="color: var(--guinda); margin-top: 1.8rem;">B). Múltiples parámetros de entrada</h4>
+            <p class="subtema-texto">Puedes declarar varios parámetros separados por comas, ideales para ocupar la sentencia del INSERT para ingresar nuevos registros.</p>
+            <p class="subtema-texto">Por ejemplo:</p>
+            <pre class="codigo-sql"><code>CREATE PROCEDURE CP_RBV_Insertar_Empleado
+@Id_Empleado_PK Int
+@Nombre_Empleado Varchar (25),
+@Sueldo_Empleado Float (2),
+@Celular_Empleado Varchar (10)
+AS
+INSERT INTO Empleado (Id_Empleado_PK, Nombre_Empleado, Sueldo_Empleado, Celular_Empleado)
+VALUES (@Id_Empleado_PK, @Nombre_Empleado, @Sueldo_Empleado, @Celular_Empleado)
+EXEC CP_RBV_iNSERTAR_Empleado 106, ‘Luis’, 20000, ‘5544332211’;</code></pre>
+
+            <h4 style="color: var(--guinda); margin-top: 1.8rem;">C). Parámetros de salida</h4>
+            <p class="subtema-texto">Se declaran agregando la palabra clave OUTPUT (o OUT)) tanto en la definición del procedimiento como al momento de ejecutarlo. Sirven para devolver valores escalares (un número, un texto o una fecha) hacia quien llamó al procedimiento. Son Ideales para obtener totales, promedios o conteos sin necesidad de devolver una tabla completa.</p>
+            <pre class="codigo-sql"><code>CREATE PROCEDURE CP_RBV_Empleado_Departamento @Id_Departamento_PK  INT,
+@TotalEmpleados INT OUTPUT
+AS
+SELECT @TotalEmpleados = COUNT(*)
+FROM Empleado
+ WHERE Id_Departamento_PK = @Id_Departamento_PK;</code></pre>
+            <pre class="codigo-sql"><code>DECLARE @Resultado INT;
+EXEC CP_RBV_Empleado_Departamento @Id_Departamento_PK= 3,
+@TotalEmpleados = @Resultado OUTPUT</code></pre>
+            <p class="subtema-texto">Como se puede observar existen cuatro tipos de procedure, que son las sentencias del DML (Lenguaje de Manipulación de Datos):</p>
+            <ul style="margin-left: 2rem;">
+                <li>INSERT</li>
+                <li>DELETE</li>
+                <li>UPDATE</li>
+                <li>SELECT</li>
+            </ul>
+
+            <div class="caja-actividad">
+                <h4>Actividad UTII_AIV_Instrucciones_DDL</h4>
+                <p class="actividad-etiqueta">Propósito</p>
+                <p class="subtema-texto">Utilizar un Sistema Manejador de Bases de Datos Relacional (SMBDR) ya sea SQL Server o MySQL u opcional.</p>
+                <p class="subtema-texto">La intención de esta actividad es que el estudiante comprenda y utilice las instrucciones del DDL (Lenguaje de Definición de Datos) y aplicar la instrucción CREATE PROCEDURE de SQL, usando el SMBDR SQL Server Management Studio (opcional) para la creación de cuatro procedimientos:</p>
+                <ul style="margin-left: 2rem;">
+                    <li>CREATE PROCEDURE INSERT</li>
+                    <li>CREATE PROCEDURE UPDATE</li>
+                    <li>CREATE PROCEDURE SELECT</li>
+                    <li>CREATE PROCEDURE DELETE</li>
+                </ul>
+                <p class="actividad-etiqueta">Instrucciones</p>
+                <p class="subtema-texto">1.- Utilizar la instrucción CREATE PROCEDURE, para la creación de cuatro procedimientos (INSERT, UPDATE, SELECT, DELETE)</p>
+                <p class="subtema-texto">a). Realizar la siguiente instrucción CREATE INSERT para ingresar nuevos veterinarios a la tabla RBV_Veterinario</p>
+                <p class="subtema-texto">b). Utilizar la siguiente instrucción CREATE UPDATE para actualizar los datos de los veterinarios que ya existen en la tabla de RBV_Veterinario</p>
+                <p class="subtema-texto">c). Hacer la siguiente instrucción CREATE SELECT para mostrar la información de los veterinarios (Tabla RBV_Veterinario).</p>
+                <p class="subtema-texto">d). Realizar la siguiente instrucción CREATE DELETE para eliminar registros existentes en la tabla RBV_Veterinario.</p>
+                <p class="actividad-etiqueta">Evidencia que entregar</p>
+                <ul style="margin-left: 2rem;">
+                    <li>Deberán entregar las cuatro (4) instrucciones del SQL del DDL CREATE PROCEDURE</li>
+                    <li>PROCEDURE INSERT, PROCEDURE UPDATE, PROCEDURE SELECT Y PROCEDURE DELETE.</li>
+                    <li>Subir esta evidencia a class room en la hora y fecha indicada</li>
+                    <li>El valor de la actividad es de 5 puntos.</li>
+                </ul>
+                <p class="subtema-texto actividad-cierre">Nota: Se anexan los scripts de las instrucciones de SQL</p>
+            </div>
+            <div class="diagrama-container">
+                <img class="captura" src="../pictures/unidad2/captura_procedure_1.png" alt="Script CREATE PROCEDURE para insertar un nuevo veterinario">
+            </div>
+            <div class="diagrama-container">
+                <img class="captura" src="../pictures/unidad2/captura_procedure_2.png" alt="Ejecución del procedimiento para insertar un nuevo veterinario y resultado de la tabla RBV_Veterinario">
+            </div>
+            <div class="diagrama-container">
+                <img class="captura" src="../pictures/unidad2/captura_procedure_3.png" alt="Script CREATE PROCEDURE para actualizar el sueldo de un veterinario">
+            </div>
+            <div class="diagrama-container">
+                <img class="captura" src="../pictures/unidad2/captura_procedure_4.png" alt="Ejecución del procedimiento para actualizar un valor de la tabla RBV_Veterinario y resultado">
+            </div>
+            <div class="diagrama-container">
+                <img class="captura" src="../pictures/unidad2/captura_procedure_5.png" alt="Script CREATE PROCEDURE para consultar los datos de un veterinario">
+            </div>
+            <div class="diagrama-container">
+                <img class="captura" src="../pictures/unidad2/captura_procedure_6.png" alt="Script CREATE PROCEDURE para eliminar un veterinario de la tabla RBV_Veterinario">
+            </div>
+            <div class="diagrama-container">
+                <img class="captura" src="../pictures/unidad2/captura_procedure_7.png" alt="Ejecución del procedimiento para eliminar un registro de la tabla RBV_Veterinario y resultado">
+            </div>
         </section>
 
         <section id="tema5" style="background: var(--blanco); padding: 2rem; border-radius: 8px; margin-bottom: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
