@@ -107,9 +107,9 @@
 
     <main>
         <section class="hero">
-            <h2 class="titulo-seccion">Unidad Temática II. Instrucciones de Administración de Bases de Datos Relacionales</h2>
+            <h2 class="titulo-seccion">Unidad Temática II<br>Instrucciones de Administración de Bases de Datos Relacionales</h2>
             <h3 style="color: var(--guinda);">Unidad de competencia</h3>
-            <p>Emplea instrucciones de administración de bases de datos a partir de un SMBDR.</p>
+            <p>Emplea instrucciones de administración de bases de datos a partir del SMBDR.</p>
         </section>
 
         <section class="temario-card">
@@ -127,21 +127,21 @@
 
         <section id="tema1" style="background: var(--blanco); padding: 2rem; border-radius: 8px; margin-bottom: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
             <h3 style="color: var(--guinda);">2.1 Consultas simples (una tabla) y multitabla (varias tablas)</h3>
-            <p class="subtema-texto">Para poder comprender cómo se realizan las consultas del SQL (SELECT) primeramente debe de ser de manera progresiva, visual y práctica. Para lograrlo, el estudiante debe entender qué hace la consulta de forma gráfica y luego escribe el código, este enfoque se conoce como <strong>"Caja Negra a Caja Blanca"</strong>.</p>
-            <p class="subtema-texto">Las consultas simples trabajan sobre <strong>una sola tabla</strong> y actúan como un colador de café, dejan pasar solo lo que nos interesa.</p>
-            <p class="subtema-texto">Para entender el tema de las consultas simples, imagina una tabla de <strong>Alumnos</strong> como una hoja de Excel llena de datos.</p>
+            <p class="subtema-texto">Para poder comprender como se realizan las consultas del SQL (select) primeramente debe de ser de manera progresiva, visual y práctica. Para lograrlo, el estudiante debe entender qué hace la consulta de forma gráfica y luego escribe el código, este enfoque se conoce como <strong>"Caja Negra a Caja Blanca"</strong>.</p>
+            <p class="subtema-texto">Las consultas simples trabajan sobre <strong>una sola tabla</strong> y actúan como un colador de café: dejan pasar solo lo que nos interesa.</p>
+            <p class="subtema-texto">Para entender el tema de las consultas simples, imagina una tabla de Alumnos como una hoja de Excel llena de datos.</p>
             <ul style="margin-left: 2rem;">
                 <li><strong>SELECT</strong>: Elige qué columnas quieres ver (como ocultar columnas en Excel).</li>
                 <li><strong>FROM</strong>: Elige la hoja/tabla donde vas a buscar.</li>
                 <li><strong>WHERE</strong>: Es el botón de filtro. Solo pasan las filas que cumplen la condición.</li>
             </ul>
-            <p class="subtema-texto"><strong>Sintaxis del SQL</strong></p>
+            <p class="subtema-texto">Sintaxis del SQL</p>
             <pre class="codigo-sql"><code>SELECT columna1, columna2
 FROM nombre_tabla
 WHERE condición</code></pre>
 
             <h4 style="color: var(--guinda); margin-top: 1.8rem;">Fundamentos y Consultas Simples (Una tabla)</h4>
-            <p class="subtema-texto">Es importante entender cómo filtrar, ordenar y proyectar datos de una única tabla. Para lograrlo es necesario conocer los conceptos de la sentencia del SELECT.</p>
+            <p class="subtema-texto">Es importante entender cómo filtrar, ordenar y proyectar datos de una única tabla. Para lograrlo es necesario conocer los conceptos de la sentencia del SELECT:</p>
             <ul style="margin-left: 2rem;">
                 <li>Estructura básica: SELECT, FROM.</li>
                 <li>Filtrado de registros: WHERE, operadores lógicos (AND, OR, NOT) y de comparación (BETWEEN, IN, LIKE, IS NULL).</li>
@@ -154,70 +154,59 @@ WHERE condición</code></pre>
             </ul>
 
             <h4 style="color: var(--guinda); margin-top: 1.8rem;">1. Operadores aritméticos</h4>
-            <p class="subtema-texto">Se utilizan para realizar operaciones matemáticas básicas.</p>
-            <div class="tabla-conceptos-wrap">
-                <table class="tabla-conceptos">
-                    <thead><tr><th>Operador</th><th>Significado</th></tr></thead>
-                    <tbody>
-                        <tr><td><code>+</code></td><td>Suma</td></tr>
-                        <tr><td><code>-</code></td><td>Resta</td></tr>
-                        <tr><td><code>*</code></td><td>Multiplicación</td></tr>
-                        <tr><td><code>/</code></td><td>División</td></tr>
-                        <tr><td><code>%</code></td><td>Módulo (resto de una división)</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <p class="subtema-texto">Se utilizan para realizar operaciones matemáticas básicas:</p>
+            <ul style="margin-left: 2rem; list-style: none;">
+                <li>+ Suma</li>
+                <li>- Resta</li>
+                <li>* Multiplicación</li>
+                <li>/ División</li>
+                <li>% Módulo (resto de una división)</li>
+            </ul>
 
             <h4 style="color: var(--guinda); margin-top: 1.8rem;">2. Operadores de comparación (o relacionales)</h4>
-            <div class="tabla-conceptos-wrap">
-                <table class="tabla-conceptos">
-                    <thead><tr><th>Operador</th><th>Significado</th></tr></thead>
-                    <tbody>
-                        <tr><td><code>=</code></td><td>Igual a</td></tr>
-                        <tr><td><code>&lt;&gt;</code> o <code>!=</code></td><td>Distinto de / Diferente de</td></tr>
-                        <tr><td><code>&gt;</code></td><td>Mayor que</td></tr>
-                        <tr><td><code>&lt;</code></td><td>Menor que</td></tr>
-                        <tr><td><code>&gt;=</code></td><td>Mayor o igual que</td></tr>
-                        <tr><td><code>&lt;=</code></td><td>Menor o igual que</td></tr>
-                        <tr><td><code>!&gt;</code></td><td>No mayor que</td></tr>
-                        <tr><td><code>!&lt;</code></td><td>No menor que</td></tr>
-                    </tbody>
-                </table>
-            </div>
+            <ul style="margin-left: 2rem; list-style: none;">
+                <li>= Igual a</li>
+                <li>&lt;&gt; o! = Distinto de / Diferente de</li>
+                <li>&gt; Mayor que</li>
+                <li>&lt; Menor que</li>
+                <li>&gt;=Mayor o igual que</li>
+                <li>&lt;= Menor o igual que</li>
+                <li>!&gt; No mayor que</li>
+                <li>! &lt; No menor que</li>
+            </ul>
 
             <h4 style="color: var(--guinda); margin-top: 1.8rem;">3. Operadores lógicos</h4>
-            <p class="subtema-texto">Permiten combinar o evaluar múltiples condiciones, comúnmente en la cláusula WHERE.</p>
+            <p class="subtema-texto">Permiten combinar o evaluar múltiples condiciones, comúnmente en la cláusula WHERE</p>
             <ul style="margin-left: 2rem;">
-                <li><strong>AND</strong>: Devuelve verdadero si <strong>todas</strong> las condiciones son verdaderas.</li>
-                <li><strong>OR</strong>: Devuelve verdadero si <strong>alguna</strong> de las condiciones es verdadera.</li>
-                <li><strong>NOT</strong>: Niega o invierte el resultado de la condición.</li>
-                <li><strong>ALL</strong>: Compara un valor con un conjunto de valores.</li>
-                <li><strong>ANY / SOME</strong>: Compara un valor con al menos uno de un conjunto.</li>
-                <li><strong>BETWEEN</strong>: Comprueba si un valor está dentro de un rango específico.</li>
-                <li><strong>EXISTS</strong>: Devuelve verdadero si una subconsulta devuelve filas.</li>
-                <li><strong>IN</strong>: Comprueba si un valor coincide con alguno de una lista de valores.</li>
-                <li><strong>LIKE</strong>: Busca patrones en cadenas de caracteres (usando comodines como %).</li>
-                <li><strong>IS NULL</strong>: Comprueba si un valor es nulo (NULL).</li>
+                <li>AND: Devuelve verdadero si <strong>todas</strong> las condiciones son verdaderas.</li>
+                <li>OR: Devuelve verdadero si <strong>alguna</strong> de las condiciones es verdadera.</li>
+                <li>NOT: Niega o invierte el resultado de la condición.</li>
+                <li>ALL: Compara un valor con un conjunto de valores.</li>
+                <li>ANY / SOME: Compara un valor con al menos uno de un conjunto.</li>
+                <li>BETWEEN: Comprueba si un valor está dentro de un rango específico.</li>
+                <li>EXISTS: Devuelve verdadero si una subconsulta devuelve filas.</li>
+                <li>IN: Comprueba si un valor coincide con alguno de una lista de valores.</li>
+                <li>LIKE: Busca patrones en cadenas de caracteres (usando comodines como %).</li>
+                <li>IS NULL: Comprueba si un valor es nulo (NULL).</li>
             </ul>
 
             <h4 style="color: var(--guinda); margin-top: 1.8rem;">4. Operadores de asignación</h4>
             <ul style="margin-left: 2rem;">
-                <li><code>=</code> Asigna un valor a una variable o columna. (Ejemplo: <code>SET @miVariable = 10;</code>)</li>
+                <li>= Asigna un valor a una variable o columna. (Ejemplo: SET @miVariable = 10;)</li>
             </ul>
 
             <h4 style="color: var(--guinda); margin-top: 1.8rem;">5. Operadores de concatenación de cadenas</h4>
             <ul style="margin-left: 2rem;">
-                <li><code>+</code> Concatena dos o más cadenas de caracteres. (Ejemplo: <code>SELECT 'Hola ' + 'Mundo';</code>)</li>
+                <li>+ Concatena dos o más cadenas de caracteres. (Ejemplo: SELECT 'Hola ' + 'Mundo';</li>
             </ul>
 
             <div class="caja-actividad">
-                <h4>Actividad UTII_A1_Consultas_Simples</h4>
-                <p class="actividad-etiqueta">Propósito</p>
-                <p class="subtema-texto">Utilizar un Sistema Manejador de Bases de Datos Relacional (SMBDR) ya sea SQL Server o MySQL u opcional.</p>
-                <p class="subtema-texto">La intención de esta actividad es que el estudiante comprenda las consultas simples que se realizan sobre un base de datos relacional, para este caso es el de utilizar las funciones del Select como son MIN, MAX, SUM y AVG sobre una sola tabla.</p>
-                <p class="actividad-etiqueta">Instrucciones</p>
+                <h4>UTII_A1_Consultas_Simples</h4>
+                <p class="subtema-texto"><strong>Propósito:</strong> Utilizar un Sistema Manejador de Bases de Datos Relacional (SMBDR) ya sea SQL Server o MySQL u opcional.</p>
+                <p class="subtema-texto">La intención de esta actividad es que el estudiante comprenda las consultas simples que se realizan sobre un base de datos relacional, para este caso es el de utilizar las funciones del Select como son MIN, MAX, SUM y AVG sobre una sola tabla</p>
+                <p class="actividad-etiqueta">Instrucciones:</p>
                 <p class="subtema-texto">1.- Utilizar la base de datos RBV_VETERINARIA o la que sugiera el docente, que ya contenga registros para poder realizar las consultas.</p>
-                <p class="subtema-texto">2.- Realiza las siguientes consultas simples de la base de datos Veterinaria o la que la sugiera el docente.</p>
+                <p class="subtema-texto">2.- Realiza las siguientes consultas simples de la base de datos Veterinaria o la que la sugiera el docente:</p>
                 <ul style="margin-left: 2rem;">
                     <li>Muestra el nombre y el teléfono de todos los Veterinarios.</li>
                     <li>Muestra los veterinarios que tengan más de 40 años.</li>
@@ -228,7 +217,7 @@ WHERE condición</code></pre>
                     <li>Muestra el nombre del veterinario, su edad y utilizando un alias Total_Edades presentar la suma de las edades.</li>
                     <li>Consultar el número total de cuantos veterinarios hay.</li>
                 </ul>
-                <p class="actividad-etiqueta">Evidencia que entregar</p>
+                <p class="actividad-etiqueta">Evidencia que entregar:</p>
                 <ul style="margin-left: 2rem;">
                     <li>Deberán entregar las seis (6) instrucciones del SQL (select) y mostrar el resultado de las instrucciones del select (evidencia script). Deberán enviarlo en un archivo PDF</li>
                     <li>Subir esta evidencia a class room en la hora y fecha indicada</li>
@@ -247,8 +236,7 @@ WHERE condición</code></pre>
             </div>
 
             <h4 style="color: var(--guinda); margin-top: 1.8rem;">Consultas Compuestas varias tablas (El Poder de Relacionar)</h4>
-            <p class="subtema-texto">Para iniciar primeramente se tiene que explicar por qué existen varias tablas. Por lo que se sugiere lo siguiente.</p>
-            <p class="subtema-texto"><strong>1. Relación entre tablas</strong></p>
+            <p class="subtema-texto">Para iniciar primeramente se tiene que explicar por qué existen varias tablas. Por lo que se sugiere lo siguiente:</p>
             <ul style="margin-left: 2rem;">
                 <li>Repaso rápido de llaves primarias (PK) y llaves foráneas (FK), son las llaves en común que permiten que se relacionen las tablas.</li>
             </ul>
@@ -260,31 +248,30 @@ WHERE condición</code></pre>
             <p class="subtema-texto"><strong>2. Agrupaciones (El clasificador de monedas)</strong></p>
             <ul style="margin-left: 2rem;">
                 <li><strong>GROUP BY</strong>: Imagina que tienes una montaña de monedas y las separas en montoncitos por su valor.</li>
-                <li><strong>HAVING</strong>: Es el filtro <strong>después</strong> de hacer los montoncitos. Por ejemplo, "Solo muéstrame los montoncitos que tengan más de 10 monedas".</li>
+                <li><strong>HAVING</strong>: Es el filtro <strong>después</strong> de hacer los montoncitos. Por ejemplo: "Solo muéstrame los montoncitos que tengan más de 10 monedas".</li>
             </ul>
 
             <p class="subtema-texto"><strong>3. Consultas Multitabla (JOINs)</strong></p>
             <ul style="margin-left: 2rem;">
-                <li><strong>INNER JOIN</strong>: Intersección de datos (registros que coinciden en ambas tablas).</li>
-                <li><strong>LEFT JOIN y RIGHT JOIN</strong>: Inclusión de registros huérfanos o sin coincidencia (crucial para detectar datos faltantes, ej. "Empleados que nunca han vendido").</li>
+                <li><strong>INNER JOIN:</strong> Intersección de datos (registros que coinciden en ambas tablas).</li>
+                <li><strong>LEFT JOIN y RIGHT JOIN:</strong> Inclusión de registros huérfanos o sin coincidencia (crucial para detectar datos faltantes, ej. "Empleados que nunca han vendido").</li>
                 <li><strong>Encadenamiento de múltiples JOIN</strong> (3 o más tablas).</li>
-                <li><strong>Uso de alias de tabla</strong> (<code>SELECT E.Nom_Emp, V.fecha FROM E Empleado E INNER JOIN Ventas V</code>).</li>
+                <li><strong>Uso de alias de tabla</strong> (SELECT E.Nom_Emp, V.fecha FROM E Empleado E INNER JOIN Ventas V).</li>
             </ul>
 
             <div class="caja-actividad">
-                <h4>Actividad UTII_A2_Consultas_Multitabla</h4>
-                <p class="actividad-etiqueta">Propósito</p>
-                <p class="subtema-texto">Utilizar un Sistema Manejador de Bases de Datos Relacional (SMBDR) ya sea SQL Server o MySQL u opcional.</p>
+                <h4>UTII_A2_Consultas_Multitabla</h4>
+                <p class="subtema-texto"><strong>Propósito:</strong> Utilizar un Sistema Manejador de Bases de Datos Relacional (SMBDR) ya sea SQL Server o MySQL u opcional.</p>
                 <p class="subtema-texto">La intención de esta actividad es que el estudiante comprenda las consultas multitabla que se realizan sobre un base de datos relacional, para este caso es el de hacer consultas con más de una tabla utilizando el INNER JOIN o el WHERE.</p>
-                <p class="actividad-etiqueta">Instrucciones</p>
+                <p class="actividad-etiqueta">Instrucciones:</p>
                 <p class="subtema-texto">1.- Utilizar la base de datos RBV_VETERINARIA o la que sugiera el docente, que ya contenga registros para poder realizar las consultas.</p>
-                <p class="subtema-texto">2.- Realiza las siguientes consultas multitabla de la base de datos Veterinaria.</p>
+                <p class="subtema-texto">2.- Realiza las siguientes consultas multitabla de la base de datos Veterinaria:</p>
                 <ul style="margin-left: 2rem;">
                     <li>Muestra el nombre del veterinario, de la mascota y la fecha que se atendió dicha mascota.</li>
-                    <li>Muestra el nombre de la mascota, la raza, el diagnóstico y la medicina.</li>
+                    <li>Muestra el nombre de la mascota, la raza, el diagnóstico y la medicina</li>
                     <li>Muestra el nombre del dueño, la mascota, su especie y el nombre del veterinario.</li>
                 </ul>
-                <p class="actividad-etiqueta">Evidencia que entregar</p>
+                <p class="actividad-etiqueta">Evidencia que entregar:</p>
                 <ul style="margin-left: 2rem;">
                     <li>Deberán entregar las tres (3) instrucciones del SQL (select) y mostrar el resultado de las instrucciones del select (evidencia script). Deberán enviarlo en un archivo PDF</li>
                     <li>Subir esta evidencia a class room en la hora y fecha indicada</li>
@@ -307,51 +294,37 @@ WHERE condición</code></pre>
             <h3 style="color: var(--guinda);">2.2 Administración de la seguridad e integridad de la información en un SMBDR</h3>
             <p class="subtema-texto">Recordemos que, para cualquier empresa, organización, escuela, hospital, hogar, etc. lo más importante es la información, para garantizar la confidencialidad, integridad y disponibilidad de dicha información frente a accesos no autorizados, es necesario implementar políticas, controles de acceso y restricciones estructurales en un SMBDR.</p>
             <p class="subtema-texto">Para lograr lo anterior es necesario gestionar la identidad de los usuarios, roles y perfiles, para controlar a qué recursos puede acceder, por ejemplo, un usuario. La finalidad es proteger la información y asegurar que solo las entidades autorizadas tengan los permisos necesarios en el momento adecuado.</p>
-
-            <h4 style="color: var(--guinda); margin-top: 1.8rem;">Mecanismos para asegurar la integridad de la información</h4>
-            <p class="subtema-texto">Existen varios mecanismos para asegurar la integridad de la información de un SMBDR.</p>
+            <p class="subtema-texto">Existen varios mecanismos para asegurar la integridad de la información de un SMBDR:</p>
             <ul style="margin-left: 2rem;">
                 <li>Integridad de entidad (PRIMARY KEY, UNIQUE) y de dominio (CHECK, NOT NULL, tipos de datos).</li>
-                <li>Integridad referencial (FOREIGN KEY y acciones en cascada como ON DELETE y ON UPDATE).</li>
-                <li>Reglas de negocio complejas mediante disparadores (Triggers) y procedimientos almacenados (Stored Procedures).</li>
-                <li>Sentencias DCL (Lenguaje de Control de Datos) como CREATE LOGIN, CREATE ROLE, GRANT y REVOKE.</li>
+                <li>Integridad referencial (FOREIGN KEY y acciones en cascada: ON DELETE, ON UPDATE).</li>
+                <li>Reglas de negocio complejas mediante disparadores (<em>Triggers</em>) y procedimientos almacenados (<em>Stored Procedures</em>).</li>
+                <li>Sentencias DCL (Lenguaje de Control de Datos): CREATE LOGIN, CREATE ROLE, GRANT, REVOKE.</li>
+            </ul>
+            <p class="subtema-texto">Es el momento adecuado para empezar a utilizar las instrucciones del DCL (Lenguaje de control de Datos).</p>
+            <p class="subtema-texto">Antes de empezar, es importante conocer en qué consiste el DCL:</p>
+            <p class="subtema-texto">Este lenguaje consta de un conjunto de instrucciones que nos sirven para administrar privilegios:</p>
+            <ul style="margin-left: 2rem; list-style: none;">
+                <li>GRANT Autoriza un privilegio sobre un objeto</li>
+                <li>REVOKE Retira un privilegio ya autorizado</li>
+            </ul>
+            <p class="subtema-texto">Privilegios sobre tablas y vistas a los usuarios:</p>
+            <ul style="margin-left: 2rem; list-style: none;">
+                <li>INSERT para agregar nuevos registros</li>
+                <li>DELETE para borrar registros</li>
+                <li>UPDATE para modificar valores de los registros</li>
+                <li>SELECT para efectuar cualquier consulta</li>
             </ul>
 
-            <h4 style="color: var(--guinda); margin-top: 1.8rem;">Lenguaje de Control de Datos (DCL)</h4>
-            <p class="subtema-texto">Es el momento adecuado para empezar a utilizar las instrucciones del DCL (Lenguaje de control de Datos).</p>
-            <p class="subtema-texto">Antes de empezar, es importante conocer en qué consiste el DCL. Este lenguaje consta de un conjunto de instrucciones que nos sirven para administrar privilegios.</p>
-            <div class="tabla-conceptos-wrap">
-                <table class="tabla-conceptos">
-                    <thead><tr><th>Instrucción</th><th>Función</th></tr></thead>
-                    <tbody>
-                        <tr><td><code>GRANT</code></td><td>Autoriza un privilegio sobre un objeto</td></tr>
-                        <tr><td><code>REVOKE</code></td><td>Retira un privilegio ya autorizado</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p class="subtema-texto"><strong>Privilegios sobre tablas y vistas a los usuarios</strong></p>
-            <div class="tabla-conceptos-wrap">
-                <table class="tabla-conceptos">
-                    <thead><tr><th>Privilegio</th><th>Uso</th></tr></thead>
-                    <tbody>
-                        <tr><td><code>INSERT</code></td><td>Para agregar nuevos registros</td></tr>
-                        <tr><td><code>DELETE</code></td><td>Para borrar registros</td></tr>
-                        <tr><td><code>UPDATE</code></td><td>Para modificar valores de los registros</td></tr>
-                        <tr><td><code>SELECT</code></td><td>Para efectuar cualquier consulta</td></tr>
-                    </tbody>
-                </table>
-            </div>
-
             <div class="caja-actividad">
-                <h4>Actividad UTII_AIII_Instrucciones_DCL</h4>
-                <p class="actividad-etiqueta">Propósito</p>
-                <p class="subtema-texto">Utilizar un Sistema Manejador de Bases de Datos Relacional (SMBDR) ya sea SQL Server o MySQL u opcional.</p>
+                <h4>UTII_AIII_Instrucciones_DCL</h4>
+                <p class="subtema-texto"><strong>Propósito:</strong> Utilizar un Sistema Manejador de Bases de Datos Relacional (SMBDR) ya sea SQL Server o MySQL u opcional.</p>
                 <p class="subtema-texto">La intención de esta actividad es que el estudiante comprenda y utilice las instrucciones del DCL (Lenguaje de Definición de Datos) y aplicar la instrucción CREATE LOGIN de SQL, usando el SMBDR SQL Server Management Studio (opcional) para la creación de usuario y la aplicación de las instrucciones del DCL, como son el GRANT y el REVOKE.</p>
-                <p class="actividad-etiqueta">Instrucciones</p>
+                <p class="actividad-etiqueta">Instrucciones:</p>
                 <p class="subtema-texto">1.- Utilizar la instrucción CREATE LOGIN, para la creación de dos usuarios, Usuario_1 y Usuario_2 para otorgarle los privilegios. Entrar con el Usuario_1 que crearon y verificar que si tienen el acceso.</p>
                 <p class="subtema-texto">2.- Realizar la siguiente instrucción GRANT para otorgarle los privilegios al usuario, con la opción WITH GRANT OPTION, con esta opción el usuario va a poder otorgar los privilegios que le otorgaron a otro usuario. Entrar con el usuario que crearon y verificar si pueden realizar las sentencias que le otorgaron a ese usuario.</p>
                 <p class="subtema-texto">3.- Aplicar la siguiente instrucción REVOKE para revocarle los privilegios al usuario, con la opción CASCADE, con esta opción podrán revocar los privilegios que el usuario 1 otorgo a el usuario 2. Entrar con el usuario 2 y verificar si ya no puede ejecutar las sentencias que le fueron revocadas.</p>
-                <p class="actividad-etiqueta">Evidencia que entregar</p>
+                <p class="actividad-etiqueta">Evidencia que entregar:</p>
                 <ul style="margin-left: 2rem;">
                     <li>Deberán entregar las tres (3) instrucciones del SQL del DCL CREATE LOGIN</li>
                     <li>GRANT con el WITH GRANT OPTION</li>
@@ -401,7 +374,7 @@ WHERE condición</code></pre>
         </section>
 
         <section id="tema4" style="background: var(--blanco); padding: 2rem; border-radius: 8px; margin-bottom: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-            <h3 style="color: var(--guinda);">2.4 Transacciones, procedimientos almacenados, disparadores, funciones y cursores</h3>
+            <h3 style="color: var(--guinda);">2.4 Implementación de transacciones, procedimientos almacenados, disparadores, funciones y cursores</h3>
             <p class="subtema-texto">Comenzaremos con los procedimientos almacenados (Stored Procedures). Antes de continuar, debemos comprender que son los procedimientos almacenados. Se dará inicio con una analogía, posteriormente, se implementarán de forma segura sobre un caso.</p>
             <p class="subtema-texto">Se utilizará una receta para representar los procedimientos almacenados, si tu preparas un platillo todos los días, no buscas los ingredientes y pasos desde cero, esto es porque han sido guardados con un nombre en un recetario, por ejemplo, “Spaguetti Rojo”. En SQL Server, esa receta guardada es lo que se conoce como un procedimiento almacenado. En programación es lo que identificamos como una función que recibe parámetros, se ejecuta y devuelve un resultado, pero a diferencia, los procedimientos, se encuentran almacenados en el motor de base de datos.</p>
             <p class="subtema-texto">Los procedimientos almacenados pueden recibir y devolver información; para ello se emplean parámetros, de entrada y salida, respectivamente.</p>
@@ -455,23 +428,22 @@ EXEC CP_RBV_Empleado_Departamento @Id_Departamento_PK= 3,
             </ul>
 
             <div class="caja-actividad">
-                <h4>Actividad UTII_AIV_Instrucciones_DDL</h4>
-                <p class="actividad-etiqueta">Propósito</p>
-                <p class="subtema-texto">Utilizar un Sistema Manejador de Bases de Datos Relacional (SMBDR) ya sea SQL Server o MySQL u opcional.</p>
+                <h4>UTII_AIV_Instrucciones_DDL</h4>
+                <p class="subtema-texto"><strong>Propósito:</strong> Utilizar un Sistema Manejador de Bases de Datos Relacional (SMBDR) ya sea SQL Server o MySQL u opcional.</p>
                 <p class="subtema-texto">La intención de esta actividad es que el estudiante comprenda y utilice las instrucciones del DDL (Lenguaje de Definición de Datos) y aplicar la instrucción CREATE PROCEDURE de SQL, usando el SMBDR SQL Server Management Studio (opcional) para la creación de cuatro procedimientos:</p>
                 <ul style="margin-left: 2rem;">
-                    <li>CREATE PROCEDURE INSERT</li>
-                    <li>CREATE PROCEDURE UPDATE</li>
-                    <li>CREATE PROCEDURE SELECT</li>
-                    <li>CREATE PROCEDURE DELETE</li>
+                    <li>-CREATE PROCEDURE INSERT</li>
+                    <li>-CREATE PROCEDURE UPDATE</li>
+                    <li>-CREATE PROCEDURE SELECT</li>
+                    <li>-CREATE PROCEDURE DELETE</li>
                 </ul>
-                <p class="actividad-etiqueta">Instrucciones</p>
+                <p class="actividad-etiqueta">Instrucciones:</p>
                 <p class="subtema-texto">1.- Utilizar la instrucción CREATE PROCEDURE, para la creación de cuatro procedimientos (INSERT, UPDATE, SELECT, DELETE)</p>
                 <p class="subtema-texto">a). Realizar la siguiente instrucción CREATE INSERT para ingresar nuevos veterinarios a la tabla RBV_Veterinario</p>
                 <p class="subtema-texto">b). Utilizar la siguiente instrucción CREATE UPDATE para actualizar los datos de los veterinarios que ya existen en la tabla de RBV_Veterinario</p>
                 <p class="subtema-texto">c). Hacer la siguiente instrucción CREATE SELECT para mostrar la información de los veterinarios (Tabla RBV_Veterinario).</p>
                 <p class="subtema-texto">d). Realizar la siguiente instrucción CREATE DELETE para eliminar registros existentes en la tabla RBV_Veterinario.</p>
-                <p class="actividad-etiqueta">Evidencia que entregar</p>
+                <p class="actividad-etiqueta">Evidencia que entregar:</p>
                 <ul style="margin-left: 2rem;">
                     <li>Deberán entregar las cuatro (4) instrucciones del SQL del DDL CREATE PROCEDURE</li>
                     <li>PROCEDURE INSERT, PROCEDURE UPDATE, PROCEDURE SELECT Y PROCEDURE DELETE.</li>
