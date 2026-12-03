@@ -375,6 +375,7 @@ WHERE condición</code></pre>
 
         <section id="tema4" style="background: var(--blanco); padding: 2rem; border-radius: 8px; margin-bottom: 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
             <h3 style="color: var(--guinda);">2.4 Implementación de transacciones, procedimientos almacenados, disparadores, funciones y cursores</h3>
+            <h4 style="color: var(--guinda); margin-top: 1.8rem;">1) Procedimientos Almacenados</h4>
             <p class="subtema-texto">Comenzaremos con los procedimientos almacenados (Stored Procedures). Antes de continuar, debemos comprender que son los procedimientos almacenados. Se dará inicio con una analogía, posteriormente, se implementarán de forma segura sobre un caso.</p>
             <p class="subtema-texto">Se utilizará una receta para representar los procedimientos almacenados, si tu preparas un platillo todos los días, no buscas los ingredientes y pasos desde cero, esto es porque han sido guardados con un nombre en un recetario, por ejemplo, “Spaguetti Rojo”. En SQL Server, esa receta guardada es lo que se conoce como un procedimiento almacenado. En programación es lo que identificamos como una función que recibe parámetros, se ejecuta y devuelve un resultado, pero a diferencia, los procedimientos, se encuentran almacenados en el motor de base de datos.</p>
             <p class="subtema-texto">Los procedimientos almacenados pueden recibir y devolver información; para ello se emplean parámetros, de entrada y salida, respectivamente.</p>
@@ -472,6 +473,65 @@ EXEC CP_RBV_Empleado_Departamento @Id_Departamento_PK= 3,
             </div>
             <div class="diagrama-container">
                 <img class="captura" src="../pictures/unidad2/captura_procedure_7.png" alt="Ejecución del procedimiento para eliminar un registro de la tabla RBV_Veterinario y resultado">
+            </div>
+
+            <h4 style="color: var(--guinda); margin-top: 1.8rem;">2) Transacciones</h4>
+            <p class="subtema-texto">Antes de iniciar con las transacciones, planteemos la siguiente situación:</p>
+            <p class="subtema-texto">Imagina que haces una transferencia bancaria desde tu app:</p>
+            <ol style="margin-left: 2rem; margin-bottom: 0.8rem;">
+                <li>Se <strong>resta</strong> el dinero de tu cuenta (UPDATE).</li>
+                <li>Se <strong>suma</strong> el dinero a la cuenta destino (UPDATE).</li>
+            </ol>
+            <p class="subtema-texto">¿Qué pasaría si ocurre un corte de energía o un error justo después del paso 1?</p>
+            <p class="subtema-texto">Una transacción en SQL detecta que al no completarse la actividad 2, el proceso no se ejecuta porque quedó incompleto y deshace el primer cambio para evitar que el dinero desaparezca. Lo anterior es un claro ejemplo de lo que realiza una transacción en SQL.</p>
+            <p class="subtema-texto">En concreto, una transacción es una unidad de trabajo compuesta por diversas, cuyo resultado final debe ser que se ejecuten todas o ninguna de ellas</p>
+            <p class="subtema-texto">En concreto, una transacción en SQL es una unidad de trabajo que agrupa más de una operación, como INSERT, UPDATE o DELETE para que se ejecuten como un bloque único e indivisible, esto quiere decir que se completan todas con éxito, o no se aplica ninguna "<strong>Todo o Nada".</strong> El propósito principal es proteger la integridad de los datos ante fallos del sistema, errores de código o accesos simultáneos de varios usuarios.</p>
+            <p class="subtema-texto"><strong>Propiedades de las Transacciones en SQL</strong></p>
+            <p class="subtema-texto">Toda transacción debe garantizar cuatro características fundamentales conocidas por las siglas <strong>ACID</strong>:</p>
+            <ul style="margin-left: 2rem; margin-bottom: 0.8rem;">
+                <li><strong>Atomicidad:</strong> Todo se ejecuta o todo se deshace.</li>
+                <li><strong>Consistencia:</strong> Los datos siempre respetan las reglas de la base de datos (llaves primarias, restricciones, tipos de datos).</li>
+                <li><strong>Aislamiento (Isolation):</strong> Si dos usuarios modifican datos al mismo tiempo, una transacción no interfiere con la otra hasta que termine.</li>
+                <li><strong>Durabilidad:</strong> Una vez que se ejecuta el COMMIT, los cambios quedan registrados de forma permanente en el disco (a través del Transaction Log), incluso si el servidor se apaga un segundo después.</li>
+            </ul>
+            <p class="subtema-texto"><strong>Comandos de las Transacciones:</strong></p>
+            <ul style="margin-left: 2rem; margin-bottom: 0.8rem;">
+                <li><strong>BEGIN TRANSACTION (o BEGIN TRAN):</strong> Marca el punto de inicio. A partir de aquí, los cambios quedan en estado "pendiente" y aún no son definitivos.</li>
+                <li><strong>COMMIT TRANSACTION (o COMMIT):</strong> Confirma que todas las operaciones salieron bien y guarda los cambios de forma permanente en la base de datos.</li>
+                <li><strong>ROLLBACK TRANSACTION (o ROLLBACK):</strong> Cancela la operación y revierte la base de datos al estado exacto en el que estaba antes de iniciar la transacción.</li>
+            </ul>
+
+            <div class="caja-actividad">
+                <h4>UTII_AV_TRANSACCIÓN</h4>
+                <p class="subtema-texto"><strong>Propósito:</strong> Utilizar un Sistema Manejador de Bases de Datos Relacional (SMBDR) ya sea SQL Server o MySQL u opcional.</p>
+                <p class="subtema-texto">La intención de esta actividad es que el estudiante comprenda y utilice las instrucciones del DDL (Lenguaje de Definición de Datos) y aplicar la instrucción CREATE PROCEDURE de SQL, usando el SMBDR SQL Server Management Studio (opcional) para la creación de una transacción</p>
+                <p class="subtema-texto">CREATE PROCEDURE TRANSACCION</p>
+                <p class="actividad-etiqueta">Instrucciones:</p>
+                <p class="subtema-texto">1. Utilizar la instrucción CREATE PROCEDURE, para la creación de una TRANSACCION</p>
+                <p class="subtema-texto">2. Crear una tabla que se llama Historial_Sueldo con los siguientes campos:</p>
+                <p class="subtema-texto" style="margin-left: 2rem;">Id_Veterinario_Historial de tipo INT<br>Sueldo_Anterior de tipo FLOAT<br>Fecha_Actualizacion de tipo VARCHAR (10)<br>Hora_Actualizacion VARCHAR (12)</p>
+                <p class="subtema-texto">3. Realizar la instrucción CREATE PROCEDURE que reciba tres (3) parámetros</p>
+                <p class="subtema-texto" style="margin-left: 2rem;">@INCREMENTO_SUELDO FLOAT,<br>@MENOR_SUELDO FLOAT,<br>@ID_VETERINARIO_PK INT</p>
+                <p class="subtema-texto">4. Por último ejecutar el procedure</p>
+                <p class="subtema-texto" style="margin-left: 2rem;">EXEC NOMBRE_PROCEDURE</p>
+                <p class="actividad-etiqueta">Evidencia que entregar:</p>
+                <ol class="actividad-lista actividad-lista-alpha">
+                    <li>Deberán entregar la instrucción del SQL del DDL CREATE PROCEDURE TRANSACCION</li>
+                    <li>Evidencia de la creación de la tabla Historial_Sueldo</li>
+                    <li>Evidencia de la ejecución del PROCEDURE</li>
+                </ol>
+                <p class="subtema-texto" style="margin-top: 0.8rem;">Subir esta evidencia a class room en la hora y fecha indicada</p>
+                <p class="subtema-texto">El valor de la actividad es de 5 puntos.</p>
+                <p class="subtema-texto actividad-cierre">Nota: Se anexan los scripts de las instrucciones de SQL</p>
+            </div>
+            <div class="diagrama-container">
+                <img class="captura" src="../pictures/unidad2/captura_transaccion_1.png" alt="Script CREATE TABLE RBV_Historail_Sueldo para el procedure de la transacción y resultado">
+            </div>
+            <div class="diagrama-container">
+                <img class="captura" src="../pictures/unidad2/captura_transaccion_2.png" alt="Script CREATE PROCEDURE CP_RBV_TRANSACCION_SUELDO_VETERINARIO con BEGIN TRAN, COMMIT TRAN y ROLLBACK TRAN">
+            </div>
+            <div class="diagrama-container">
+                <img class="captura" src="../pictures/unidad2/captura_transaccion_3.png" alt="Ejecución del procedure de la transacción para incrementar el sueldo a los veterinarios y resultado">
             </div>
         </section>
 
